@@ -1,0 +1,13 @@
+/* ===== 全站版权保护：水印 + 禁止复制/下载 ===== */
+body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable]{-webkit-user-select:text;-moz-user-select:text;user-select:text}
+img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
+video{-webkit-user-drag:none}
+.wm{position:absolute;left:0;right:0;top:0;bottom:0;z-index:30;pointer-events:none;overflow:hidden}
+.wm i{position:absolute;inset:-10%;display:block;background-repeat:repeat;background-position:0 0}
+/* 水印统一口径（2026-12-28）：只用金色 logo + 精耕 + JING GENG；两层同素材分别适配浅底/深底；最顶（店招+导航）不加水印 */
+.wm i:first-child{background-image:url("img/wm_gold.png");background-size:620px 394px;opacity:.075;mix-blend-mode:multiply}
+.wm i:last-child{background-image:url("img/wm_gold.png");background-size:620px 394px;opacity:.07;mix-blend-mode:screen}
+@media print{
+  html,body{display:none !important}
+}

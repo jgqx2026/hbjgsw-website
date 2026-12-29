@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /data/
+Disallow: /server.js
+Disallow: /*_样稿_20261226.html
+Sitemap: https://www.hbjgsw.com/sitemap.xml
