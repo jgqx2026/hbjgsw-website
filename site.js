@@ -381,3 +381,83 @@
   var m = document.querySelector('main');
   if (m && !m.id) m.id = 'main';
 })();
+
+
+/* ============================================================
+   2026-12-30 深度动效层：参考公司官网气质升级，延伸到手机版
+   视差 / 错峰景深浮起 / 触控涟漪；减少动画时完全静默
+   ============================================================ */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  var coarse = window.matchMedia && window.matchMedia('(hover: none)').matches;
+
+  // 1) 错峰景深浮起：首页目录卡片、实力带、抬头文字
+  var targets = Array.prototype.slice.call(document.querySelectorAll('.dir-top > *, .dir-item, .trust-list li'));
+  if (targets.length && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('jg-motion');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        var idx = targets.indexOf(el);
+        el.style.transitionDelay = Math.min(Math.max(idx, 0) % 6, 5) * 70 + 'ms';
+        el.classList.add('jg-in');
+        io.unobserve(el);
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -4% 0px' });
+    targets.forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight) {
+        el.classList.add('jg-in');
+      } else {
+        io.observe(el);
+      }
+    });
+    setTimeout(function () {
+      targets.forEach(function (el) { el.classList.add('jg-in'); });
+    }, 2600);
+  }
+
+  // 2) 店招与主张抬头光晕的轻量滚动视差（仅手机窄屏）
+  var shopImg = document.querySelector('header.shop .shop-m img');
+  var dirTop = document.querySelector('.dir-top');
+  var ticking = false;
+  function parallax() {
+    ticking = false;
+    if (window.innerWidth > 860) {
+      if (shopImg) shopImg.style.transform = '';
+      return;
+    }
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    if (shopImg && y < 420) shopImg.style.transform = 'translate3d(0,' + (y * 0.16).toFixed(1) + 'px,0) scale(1.03)';
+    if (dirTop) {
+      var r = dirTop.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight) {
+        dirTop.style.setProperty('--jg-shift', (y * 0.06).toFixed(1) + 'px');
+      }
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(parallax);
+  }, { passive: true });
+  window.addEventListener('resize', parallax, { passive: true });
+  parallax();
+
+  // 3) 触控涟漪（仅触屏）
+  if (coarse) {
+    document.addEventListener('pointerdown', function (e) {
+      var el = e.target && e.target.closest && e.target.closest('.dir-item a,.btn,.sbtn,.pbtn,.savebtn,.telbtn,.jg-top');
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--tap-x', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--tap-y', (e.clientY - r.top) + 'px');
+      el.classList.remove('jg-tap');
+      void el.offsetWidth;
+      el.classList.add('jg-tap');
+      setTimeout(function () { el.classList.remove('jg-tap'); }, 560);
+    }, { passive: true });
+  }
+})();

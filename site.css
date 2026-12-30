@@ -1544,3 +1544,247 @@ html[lang="en"] .job-page .job-intro .phead>p{font-family:var(--serif);font-size
 @media (max-width:860px){
   .job-page .job-intro .phead>p{font-size:22px;letter-spacing:.22em}
 }
+
+/* ============================================================
+   2026-12-30 深度调色 · 手机版重设计 · 动效升级层
+   方向不变：墨蓝 · 钴蓝 · 香槟金 · 白纸；只叠加层次、景深与质感
+   ============================================================ */
+:root{
+  --ink:#081e33; --ink-2:#103454; --ink-deep:#041322;
+  --blue:#0f5aa6; --blue-2:#267fd0; --blue-l:#a6d5f8;
+  --gold-brand:#c29a5e; --gold-lite:#ecd6a8; --gold-deep:#8f6a34;
+  --paper-2:#eef3f8; --paper-3:#e3ecf5;
+  --txt:#1e3549; --muted:#5c748b;
+  --line:rgba(8,30,51,.13); --line-2:rgba(8,30,51,.24);
+  --sh-depth:0 28px 58px -26px rgba(4,19,34,.48),0 8px 20px -10px rgba(8,30,51,.20);
+  --sh-card:0 14px 32px -18px rgba(8,30,51,.30),0 2px 8px -4px rgba(8,30,51,.10);
+  --metal:linear-gradient(135deg,#f0dcb0 0%,#c29a5e 38%,#9b733c 64%,#e2c790 100%);
+  --blue-depth:linear-gradient(155deg,#143f6b 0%,#0c2b4b 52%,#06182b 100%);
+  --ease:cubic-bezier(.22,.75,.25,1);
+}
+
+/* 电话按钮：深红金属渐变 + 立体投影 */
+.telbtn{
+  background:linear-gradient(135deg,#b81430 0%,#9b0f28 60%,#7d0a1e 100%);
+  border:1px solid rgba(255,214,214,.18);
+  box-shadow:0 8px 20px -8px rgba(145,12,35,.55),inset 0 1px 0 rgba(255,255,255,.22);
+}
+.telbtn:hover{box-shadow:0 14px 26px -10px rgba(145,12,35,.68),inset 0 1px 0 rgba(255,255,255,.3)}
+
+/* 店招：底部景深渐隐，与导航自然衔接（不遮挡画面主体） */
+header.shop::before{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:24%;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(4,19,34,.26));
+}
+
+/* 页头：金色顶线与更深一层的纸面光晕 */
+.phead{border-top:1px solid rgba(194,154,94,.28)}
+.phead .pr,.rule,.sec-h .rule{background:var(--metal)}
+
+/* 实力带：深墨蓝多层渐变 + 金顶线 + 玻璃图标 */
+.trust{
+  background:
+    radial-gradient(680px 260px at 16% -10%,rgba(38,127,208,.24),transparent 62%),
+    radial-gradient(520px 220px at 86% 110%,rgba(194,154,94,.16),transparent 65%),
+    linear-gradient(155deg,#123a5c 0%,#0b2a49 52%,#051628 100%);
+  border-top:1px solid rgba(236,214,168,.38);
+}
+.trust .ti{
+  background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
+  border:1px solid rgba(236,214,168,.28);
+  box-shadow:0 10px 22px -12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.22);
+}
+.trust-list li{position:relative}
+.trust-list li::after{
+  content:"";position:absolute;left:50%;bottom:-14px;width:28px;height:1px;
+  transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--gold-lite),transparent);opacity:.55;
+}
+
+/* 通用卡片与表单：更立体的景深 */
+.card,.pitem,.combo-box,.fbox{box-shadow:var(--sh-card)}
+.rform,.cform{box-shadow:var(--sh-depth),inset 0 1px 0 rgba(236,214,168,.12)}
+.btn,.sbtn,.pbtn,.savebtn{background-image:linear-gradient(180deg,rgba(255,255,255,.10),rgba(0,0,0,.04))}
+
+/* ---------- 手机版专属重设计（<=860px）---------- */
+@media (max-width:860px){
+  .wrap{padding:0 18px}
+  header.shop img{transform:scale(1.015);transform-origin:center top}
+
+  /* 吸顶导航：磨砂玻璃 + 金蓝底线，滚动后更沉稳 */
+  .nav{
+    background:rgba(255,255,255,.88);
+    -webkit-backdrop-filter:blur(18px) saturate(1.5);
+    backdrop-filter:blur(18px) saturate(1.5);
+  }
+  .nav.scrolled{
+    background:rgba(255,255,255,.97);
+    box-shadow:0 10px 26px -14px rgba(4,19,34,.32),inset 0 -1px 0 rgba(194,154,94,.55);
+  }
+
+  /* 首页：恢复并重新设计主张抬头，深墨蓝沉浸式头图 + 金蓝层次 */
+  .dir{padding:0 0 30px;background:var(--blue-depth)}
+  .dir-top{
+    display:block;position:relative;overflow:hidden;
+    margin:0 -18px 20px;padding:38px 24px 30px;
+    background:
+      radial-gradient(420px 220px at 92% 0%,rgba(38,127,208,.32),transparent 62%),
+      radial-gradient(300px 180px at 0% 100%,rgba(194,154,94,.20),transparent 70%),
+      linear-gradient(155deg,#123a5c 0%,#0a2742 60%,#06182b 100%);
+    border-bottom:1px solid rgba(236,214,168,.34);
+  }
+  .dir-top::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;
+    background-image:radial-gradient(rgba(236,214,168,.35) .7px,transparent .7px);
+    background-size:11px 11px;
+    mask-image:linear-gradient(120deg,#000,transparent 72%);
+    -webkit-mask-image:linear-gradient(120deg,#000,transparent 72%);
+  }
+  .dir-top::after{
+    content:"";position:absolute;right:-42px;bottom:-36px;width:168px;height:168px;border-radius:50%;
+    border:1px solid rgba(236,214,168,.22);
+    box-shadow:0 0 0 18px rgba(236,214,168,.05),0 0 0 40px rgba(38,127,208,.04);
+    transform:translate3d(0,var(--jg-shift,0px),0);
+    pointer-events:none;
+  }
+  .dir-top>*{position:relative;z-index:1}
+  .dir-place{justify-content:flex-start;gap:10px;margin:0 0 14px;font-size:11.5px;letter-spacing:.28em;color:var(--gold-lite)}
+  .dir-place i{width:36px}
+  .dir-slogan{
+    justify-content:flex-start;font-size:clamp(23px,6.6vw,32px);letter-spacing:.12em;color:#fff;
+    text-shadow:0 2px 14px rgba(4,19,34,.35);
+  }
+  .dir-slogan i{height:.7em;background:linear-gradient(180deg,var(--gold-lite),var(--blue-2))}
+  .dir-rule{width:72px;margin:16px 0 0;background:var(--metal)}
+
+  /* 目录五项：从平铺列表升级为有景深的层次卡片 + 第二行关键信息条 */
+  .dir-list{display:grid;gap:12px}
+  .dir-item{border-bottom:0}
+  .dir-item a{
+    grid-template-columns:38px minmax(0,1fr) 44px;
+    grid-template-rows:auto auto;column-gap:12px;row-gap:10px;
+    padding:17px 15px 15px;border-radius:12px;
+    border:1px solid rgba(194,154,94,.26);
+    background:linear-gradient(145deg,rgba(255,255,255,.97) 0%,rgba(240,246,251,.94) 100%);
+    box-shadow:var(--sh-card),inset 3px 0 0 var(--gold-brand);
+    transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s;
+  }
+  .dir-item a::before{display:none}
+  .dir-item a::after{border-radius:12px}
+  .dir-item .dno{grid-column:1;grid-row:1;font-size:15px;color:var(--gold-deep);letter-spacing:.08em}
+  .dir-item .dt{grid-column:2;grid-row:1;font-size:23px;letter-spacing:.08em;color:var(--ink)}
+  .dir-item .den{font-size:9.5px;letter-spacing:.16em;margin-top:4px;color:var(--muted)}
+  .dir-item .da{
+    grid-column:3;grid-row:1;justify-self:end;width:44px;height:44px;font-size:18px;
+    border:1px solid rgba(15,90,166,.28);
+    background:linear-gradient(145deg,#fff,#e9f2fa);color:var(--blue);
+    box-shadow:0 4px 12px -6px rgba(8,30,51,.22);
+  }
+  .dir-item a:active{transform:scale(.985);box-shadow:var(--sh-depth);border-color:rgba(194,154,94,.6)}
+  /* 卡片第二行：企业实力关键数字（真实数据，不编造） */
+  .dir-item:nth-child(1) .dx-years,.dir-item:nth-child(2) .dx-gears{
+    grid-column:1 / -1;grid-row:2;display:flex;position:static;transform:none;
+    padding-top:10px;border-top:1px solid rgba(8,30,51,.09);pointer-events:auto;
+  }
+  .dir-item .dx-years{gap:18px;flex-wrap:wrap}
+  .dir-item .dx-years .yr{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+  .dir-item .dx-years .yn b{font-size:17px;color:var(--blue)}
+  .dir-item .dx-years .yn i,.dir-item .dx-years em{font-size:10.5px;color:var(--muted)}
+  .dir-item .dx-gears{gap:12px;align-items:center;flex-wrap:wrap}
+  .dir-item .dx-gears .g3,.dir-item .dx-gears .g4{display:none}
+  .dir-item .dx-gears .gico{width:26px;height:26px}
+  .dir-item .dx-gears .gico b{font-size:11px}
+  .dir-item .dx-gears em{font-size:10.5px;color:var(--txt)}
+  .dir-item .dx-gears .gsum{padding-left:12px;font-size:10.5px;color:var(--muted)}
+  .dir-item .dx-gears .gsum b{font-size:16px}
+  .dir-item:nth-child(3) .pcap{
+    display:block;position:static;transform:none;grid-row:2;grid-column:1 / -1;
+    text-align:left;font-size:10.5px;line-height:1.6;letter-spacing:.06em;color:var(--gold-deep);
+    padding-top:10px;border-top:1px solid rgba(8,30,51,.09);white-space:normal;
+  }
+  .dir-item:nth-child(3) .plate{display:none}
+  .dir-item:nth-child(4) .dx-join,.dir-item:nth-child(5) .dx-tel{
+    display:flex;position:static;transform:none;grid-row:2;grid-column:1 / -1;
+    padding-top:10px;border-top:1px solid rgba(8,30,51,.09);pointer-events:auto;
+    font-size:11px;letter-spacing:.06em;color:var(--muted);
+  }
+  .dir-item:nth-child(4) .dx-join img{display:none}
+  .dir-item:nth-child(4) .dx-join em{font-style:normal}
+  .dir-item:nth-child(5) .dx-wqr,.dir-item:nth-child(5) .dx-wcap{display:none}
+
+  /* 实力带：手机端 2×2 玻璃卡片 */
+  .trust{padding:34px 0 38px}
+  .trust-list{gap:12px 10px}
+  .trust-list li{
+    padding:16px 8px;border-radius:12px;
+    border:1px solid rgba(236,214,168,.18);
+    background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+    box-shadow:0 10px 20px -14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .trust-list li::after{display:none}
+  .trust-list .ti{width:56px;height:56px}
+  .trust-list .ti svg{width:27px;height:27px}
+  .trust-list .tt{font-size:12.5px;letter-spacing:.04em}
+}
+
+/* 手机端内页层次加深：页头 / 区块 / 列表卡片 / 触控目标 */
+@media (max-width:860px){
+  .phead{
+    padding:44px 0 38px;
+    background:
+      radial-gradient(360px 180px at 88% -10%,rgba(38,127,208,.12),transparent 62%),
+      radial-gradient(260px 160px at 4% 110%,rgba(194,154,94,.10),transparent 70%),
+      linear-gradient(180deg,#fafcfe 0%,#eaf1f8 100%);
+  }
+  .phead h1{font-size:34px;letter-spacing:.16em}
+  .blk{padding:52px 0}
+  .blk+.blk{border-top:1px solid rgba(8,30,51,.08)}
+  .duo,.jobs,.apply-grid,.split{gap:28px}
+  .rform,.cform{border-radius:12px;border:1px solid rgba(194,154,94,.28)}
+  .req,.req:nth-child(even){border-radius:10px;padding:22px 18px;margin-bottom:12px;
+    background:linear-gradient(145deg,#fff,#f3f7fb);box-shadow:var(--sh-card)}
+  .news-list a,.brow,.crow,.kv .kvrow{border-radius:10px;padding:16px 14px;margin-bottom:8px;
+    background:rgba(255,255,255,.72);border:1px solid rgba(8,30,51,.06)}
+  .btn,.sbtn,.pbtn,.savebtn{min-height:44px;border-radius:8px}
+  .cat-tabs a,.ptabs button{min-height:44px}
+  .job-page .job-intro .phead>p{font-size:24px;letter-spacing:.24em}
+}
+
+@media (max-width:560px){
+  .wrap{padding:0 15px}
+  .dir-top{margin:0 -15px 18px;padding:32px 18px 26px}
+  .dir-item a{padding:15px 13px 13px}
+  .dir-item .dt{font-size:21px}
+  .dir-item .da{width:42px;height:42px}
+  .dir-item .dx-years{gap:12px}
+  .dir-place{font-size:11px;letter-spacing:.22em}
+  .navslogan{font-size:clamp(11px,3.7vw,15px)}
+  .menu a{min-height:44px;display:inline-flex;align-items:center}
+  .telbtn{min-height:36px}
+  .jg-top{right:16px;bottom:18px;width:46px;height:46px;
+    border-color:rgba(236,214,168,.6);box-shadow:0 10px 24px -8px rgba(4,19,34,.55),0 0 0 4px rgba(194,154,94,.12)}
+}
+
+/* ---------- 深度动效：视差 / 错峰浮起 / 触控涟漪（尊重减少动态效果）---------- */
+html.jg-motion .dir-item,html.jg-motion .trust-list li,html.jg-motion .dir-top>*{opacity:0;transform:translateY(22px)}
+html.jg-motion .jg-in{opacity:1!important;transform:none!important}
+html.jg-motion .dir-item{transition:opacity .72s var(--ease),transform .72s var(--ease),box-shadow .4s var(--ease),border-color .3s}
+html.jg-motion .trust-list li{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+html.jg-motion .dir-top>*{transition:opacity .8s var(--ease),transform .8s var(--ease)}
+/* 店招与抬头光晕的滚动视差层（仅移动端 JS 启用时位移） */
+.jg-parallax{will-change:transform}
+/* 触控涟漪：仅触屏设备，强化点击反馈 */
+@media (hover:none){
+  .dir-item a,.btn,.sbtn,.pbtn,.savebtn,.telbtn,.jg-top{overflow:hidden;position:relative}
+  .jg-tap::after{
+    content:"";position:absolute;left:var(--tap-x,50%);top:var(--tap-y,50%);width:14px;height:14px;
+    margin:-7px 0 0 -7px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,rgba(194,154,94,.42),rgba(194,154,94,0) 72%);
+    animation:jg-ripple .52s ease-out forwards;
+  }
+  @keyframes jg-ripple{from{transform:scale(.4);opacity:.9}to{transform:scale(14);opacity:0}}
+}
+@media (prefers-reduced-motion:reduce){
+  html.jg-motion .dir-item,html.jg-motion .trust-list li,html.jg-motion .dir-top>*{opacity:1!important;transform:none!important}
+  .jg-tap::after{animation:none;display:none}
+  header.shop img,.jg-parallax{transform:none!important}
+}
