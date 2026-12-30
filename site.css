@@ -1794,3 +1794,34 @@ html.jg-motion .dir-top>*{transition:opacity .8s var(--ease),transform .8s var(-
   header.shop img,.jg-parallax{transform:none!important}
 }
 
+
+
+/* ============================================================
+   2026-12-30 首页三要素共存：老站调色动效 + 广场底图 + 金色水印
+   （明确并存，不覆盖深度调色与动效层）
+   ============================================================ */
+body.home-page .dir{
+  background:
+    url("img/bg_plaza_dusk.webp") center bottom/100% 700px no-repeat,
+    radial-gradient(760px 400px at 92% 88%,rgba(200,162,92,.13),transparent 66%),
+    radial-gradient(900px 460px at 88% -14%,rgba(26,111,196,.10),transparent 62%),
+    radial-gradient(620px 420px at 0% 106%,rgba(47,139,219,.07),transparent 64%),
+    linear-gradient(180deg,#fbfdfe 0%,#eff5fa 100%);
+}
+body.home-page .dir::after{
+  display:block;content:"";position:absolute;right:-30px;bottom:-6px;
+  width:620px;height:394px;background:url("img/wm_gold.png") no-repeat center/620px 394px;
+  opacity:.20;pointer-events:none;user-select:none;
+}
+@media (max-width:860px){
+  body.home-page .dir{
+    background:
+      url("img/bg_plaza_dusk.webp") center bottom/100% 700px no-repeat,
+      linear-gradient(180deg,var(--blue-depth) 0%,#eef4fa 42%,#e9f0f7 100%);
+  }
+  body.home-page .dir-top{position:relative;z-index:1}
+  body.home-page .dir::after{
+    display:block;right:-130px;bottom:26px;width:420px;height:267px;
+    background-size:420px 267px;opacity:.14;
+  }
+}
