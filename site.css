@@ -1621,8 +1621,13 @@ header.shop::before{
     box-shadow:0 10px 26px -14px rgba(4,19,34,.32),inset 0 -1px 0 rgba(194,154,94,.55);
   }
 
-  /* 首页：恢复并重新设计主张抬头，深墨蓝沉浸式头图 + 金蓝层次 */
-  .dir{padding:0 0 30px;background:var(--blue-depth)}
+  /* 首页：恢复并重新设计主张抬头，深墨蓝沉浸式头图 + 金蓝层次；同时保留广场底图 */
+  .dir{
+    padding:0 0 30px;
+    background:
+      url("img/bg_plaza_dusk.webp") center bottom/100% 700px no-repeat,
+      linear-gradient(180deg,var(--blue-depth) 0%,#eef4fa 42%,#e9f0f7 100%);
+  }
   .dir-top{
     display:block;position:relative;overflow:hidden;
     margin:0 -18px 20px;padding:38px 24px 30px;
@@ -1788,3 +1793,4 @@ html.jg-motion .dir-top>*{transition:opacity .8s var(--ease),transform .8s var(-
   .jg-tap::after{animation:none;display:none}
   header.shop img,.jg-parallax{transform:none!important}
 }
+
