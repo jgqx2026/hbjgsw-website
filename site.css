@@ -1825,3 +1825,16 @@ body.home-page .dir::after{
     background-size:420px 267px;opacity:.14;
   }
 }
+
+
+/* ============================================================
+   2026-12-30 字体统一层：全站收敛为「宋体标题 + 无衬线正文/数字」
+   消除 Georgia/SimSun/JG Song 混用造成的凌乱感
+   ============================================================ */
+:root{
+  --serif:"JG Song","Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Segoe UI",sans-serif;
+  --num:var(--sans);
+}
+body{font-variant-numeric:tabular-nums}
+.dir-slogan,.dir-place,.dir-item .dt,.phead h1,.phead .pr,.cat-tabs a,.pgh-t{font-family:var(--serif)}
