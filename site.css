@@ -1533,3 +1533,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
     @keyframes jg-ring{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(56px) rotate(12deg)}}
   }
 }
+
+/* ===== 招聘页页头主张：改毛笔书法体（对标「广纳良助 聚力同行」字样）（2026-12-30） ===== */
+@font-face{font-family:'JG Yan Job';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/MaShanZheng-job.woff') format('woff')}
+.job-page .job-intro .phead>p{max-width:none;margin:0;
+  font-family:"JG Yan Job","JG Yan","STXingkai","华文行楷","KaiTi","STKaiti",serif;
+  font-weight:400;font-size:30px;line-height:1.5;letter-spacing:.32em;color:var(--ink)}
+.job-page .job-intro .phead>p::first-letter{padding-left:0}
+html[lang="en"] .job-page .job-intro .phead>p{font-family:var(--serif);font-size:15.5px;letter-spacing:.02em;color:#4d6379;line-height:1.9}
+@media (max-width:860px){
+  .job-page .job-intro .phead>p{font-size:22px;letter-spacing:.22em}
+}
