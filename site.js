@@ -85,7 +85,7 @@
         /* 同源 /api/lead 优先（万小智后台落地后直连原表单与短信）；
            静态站 404 时自动回退到已接通的留言后端，保证线上随时可收件 */
         fetch('/api/lead', leadOpt).then(function (r) {
-          if (r.status === 404) return fetch('https://d22586d285d56e23-119-99-61-177.serveousercontent.com/api/lead', leadOpt);
+          if (r.status === 404) return fetch('https://1035ab92a2c95211-119-99-61-177.serveousercontent.com/api/lead', leadOpt);
           return r;
         }).then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
           .then(function (r) {
