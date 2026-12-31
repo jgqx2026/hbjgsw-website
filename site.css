@@ -1838,3 +1838,17 @@ body.home-page .dir::after{
 }
 body{font-variant-numeric:tabular-nums}
 .dir-slogan,.dir-place,.dir-item .dt,.phead h1,.phead .pr,.cat-tabs a,.pgh-t{font-family:var(--serif)}
+
+
+/* ============================================================
+   2026-12-31 招聘页主张字体换装：与全站主张同款 JG Song 宋体
+   「沉心砺行，深耕自有回响。」端庄统一，替代马善政毛笔体
+   ============================================================ */
+.job-page .job-intro .phead>p{
+  font-family:"JG Song","Noto Serif SC","Source Han Serif SC","Songti SC",serif;
+  font-weight:700;font-size:36px;line-height:1.45;letter-spacing:.18em;color:var(--ink)
+}
+html[lang="en"] .job-page .job-intro .phead>p{font-family:var(--sans);font-size:15.5px;letter-spacing:.02em;color:#4d6379;line-height:1.9}
+@media (max-width:860px){
+  .job-page .job-intro .phead>p{font-size:24px;letter-spacing:.14em}
+}
