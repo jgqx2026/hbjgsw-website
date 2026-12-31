@@ -1841,13 +1841,16 @@ body{font-variant-numeric:tabular-nums}
 
 
 /* ============================================================
-   2026-12-31 招聘页主张字体换装：霞鹜文楷（毛笔楷书）
-   「沉心砺行，深耕自有回响。」清雅端正，替代马善政毛笔体
+   2026-12-31 招聘页主张书法字体：开元楷体（文鼎小楷，参考用户书法图）
+   清瘦小楷、起收顿挫、行意古雅，免费商用 Arphic Public License
    ============================================================ */
-@font-face{font-family:'JG WenKai';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/JG-WenKai-job.woff2') format('woff2')}
+@font-face{font-family:'JG Kaiyuan';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/JG-Kaiyuan-job.woff2') format('woff2')}
 .job-page .job-intro .phead>p{
-  font-family:"JG WenKai","JG Song","Noto Serif SC","Songti SC",serif!important;
-  font-weight:400!important;font-size:36px;line-height:1.45;letter-spacing:.20em;color:var(--ink)
+  font-family:"JG Kaiyuan","AR PL UKai CN","Kaiti SC","STKaiti",serif!important;
+  font-weight:400!important;font-size:38px;line-height:1.48;letter-spacing:.22em;color:var(--ink)
+}
+@media (max-width:860px){
+  .job-page .job-intro .phead>p{font-size:24px;letter-spacing:.14em}
 }
 html[lang="en"] .job-page .job-intro .phead>p{font-family:var(--sans);font-size:15.5px;letter-spacing:.02em;color:#4d6379;line-height:1.9}
 @media (max-width:860px){
