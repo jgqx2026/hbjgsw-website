@@ -1981,3 +1981,116 @@ html.jg-motion .trust-list li:nth-child(4){transition-delay:.30s}
 @media (prefers-reduced-motion:reduce){
   .btn::before,.sbtn::before,.pbtn::before,.savebtn::before,.jg-top::before{display:none}
 }
+
+/* ============================================================
+   2026-12-31 手机版统一归位层（与电脑版同一套配色 / 字号 / 版式）
+   收口此前 38 个 860px 媒体块叠加造成的配色偏移、字号失衡与变形；
+   保留广场底图 + 金色水印 + 老站调色动效 + 开元楷体书法主张
+   ============================================================ */
+@media (max-width:860px){
+  :root{
+    --ink:#081e33; --ink-2:#103454; --blue:#0f5aa6; --blue-2:#267fd0;
+    --gold-brand:#c29a5e; --gold-lite:#ecd6a8; --gold-deep:#8f6a34;
+    --paper:#ffffff; --paper-2:#eef3f8; --txt:#1e3549; --muted:#5c748b;
+    --line:rgba(8,30,51,.13); --line-2:rgba(8,30,51,.24);
+  }
+  html,body{overflow-x:hidden;max-width:100%}
+  .wrap{padding:0 18px;max-width:100%}
+  header.shop{line-height:0;background:var(--ink)}
+  header.shop img{display:block;width:100%;height:auto;transform:none!important}
+  header.shop::before,header.shop::after{display:none}
+  .nav{background:#fff!important;box-shadow:none!important;border-bottom:1px solid var(--line)}
+  .nav.scrolled{background:rgba(255,255,255,.97)!important;box-shadow:0 8px 20px -14px rgba(4,19,34,.28)!important}
+  .navin{flex-wrap:wrap;min-height:0!important;gap:0;padding:9px 16px 0!important}
+  .navbrand{display:flex!important;font-size:15px;letter-spacing:.06em;color:var(--ink);order:1}
+  .navbrand small{font-size:9px;letter-spacing:.18em}
+  .navslogan{display:none!important}
+  .jg-tools{order:2;margin-left:auto!important;margin-right:8px!important;gap:5px!important}
+  .jg-btn{width:28px;height:28px;font-size:10px}
+  .telbtn{order:3;flex:none;margin:0!important;font-size:11px!important;padding:6px 9px!important;line-height:1.2;letter-spacing:.02em;white-space:nowrap;background:linear-gradient(135deg,#b81430,#7d0a1e);border-radius:2px}
+  .menu{order:4;flex:0 0 100%;width:100%;min-width:100%;display:flex;justify-content:space-between;gap:0;padding:6px 0 8px!important;overflow:visible}
+  .menu a{padding:6px 3px;font-size:12.5px;letter-spacing:.02em;white-space:nowrap}
+  .menu a.on::after{left:3px;right:3px;bottom:0;height:2px;background:linear-gradient(90deg,var(--gold-brand),var(--blue))}
+  body.home-page .dir{
+    display:block!important;min-height:0!important;padding:0 0 26px!important;
+    background:url("img/bg_plaza_dusk.webp") center bottom/100% 520px no-repeat,
+      linear-gradient(180deg,#f7fafc 0%,#eef4fa 42%,#e9f0f7 100%)!important;
+  }
+  body.home-page .dir::after{display:block!important;right:-90px!important;bottom:18px!important;width:300px!important;height:190px!important;background-size:300px 190px!important;opacity:.13!important}
+  body.home-page .dir-top{display:block!important;position:relative;overflow:hidden;margin:0!important;padding:30px 18px 18px!important;background:none!important;box-shadow:none!important;border:0!important;text-align:left!important}
+  body.home-page .dir-top::before,body.home-page .dir-top::after{display:block!important}
+  body.home-page .dir-top::before{opacity:.06!important}
+  body.home-page .dir-top::after{right:-48px!important;bottom:-30px!important;width:130px!important;height:130px!important;box-shadow:0 0 0 12px rgba(236,214,168,.05),0 0 0 28px rgba(38,127,208,.04)!important}
+  body.home-page .dir-place{justify-content:flex-start!important;gap:8px!important;font-size:11px!important;letter-spacing:.16em!important;color:var(--gold-deep)!important;margin:0 0 10px!important}
+  body.home-page .dir-slogan{justify-content:flex-start!important;font-size:clamp(23px,6.4vw,29px)!important;letter-spacing:.08em!important;line-height:1.38!important;color:var(--ink)!important;margin:0 0 14px!important}
+  body.home-page .dir-slogan i{height:.72em!important}
+  body.home-page .dir-slogan::after{width:76px!important;height:2px!important;margin:0!important}
+  .dir-list{list-style:none;margin:0;padding:0 18px;position:relative;z-index:1}
+  .dir-item{margin:0!important;padding:0!important}
+  .dir-item a{
+    display:grid!important;grid-template-columns:28px minmax(0,1fr) 32px;column-gap:10px;row-gap:8px;
+    align-items:center;padding:13px 0!important;
+    border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;
+    background:none!important;box-shadow:none!important;backdrop-filter:none!important;transform:none!important;
+  }
+  .dir-item:first-child a{border-top:1px solid var(--line)!important}
+  .dir-item a:hover,.dir-item a:active{background:linear-gradient(90deg,rgba(15,90,168,.04),transparent)!important;box-shadow:none!important}
+  .dir-item .dno{grid-column:1;grid-row:1;font-size:11px!important;letter-spacing:.08em;color:var(--blue)}
+  .dir-item .dt{grid-column:2;grid-row:1;font-size:20px!important;letter-spacing:.08em!important;color:var(--ink)!important;margin:0!important;line-height:1.25}
+  .dir-item .den{font-size:9px!important;letter-spacing:.22em!important;color:var(--muted)!important;margin-top:3px!important}
+  .dir-item .da{grid-column:3;grid-row:1;width:30px!important;height:30px!important;font-size:14px!important;border:1px solid var(--line-2)!important;background:#fff!important;color:var(--blue)!important;box-shadow:none!important}
+  .dir-item .dx-years,.dir-item .dx-gears,.dir-item .dx-join,.dir-item .plate,.dir-item .pcap{
+    grid-column:2 / -1;grid-row:2;display:flex;position:static!important;transform:none!important;
+    padding:4px 0 0!important;margin:0!important;border:0!important;border-top:1px dashed rgba(8,30,51,.08)!important;
+    pointer-events:auto!important;opacity:1!important;
+  }
+  .dir-item:nth-child(1) .dx-years,.dir-item:nth-child(2) .dx-gears{grid-column:1 / -1;grid-row:2;flex-wrap:wrap;gap:8px 14px}
+  .dir-item .dx-years .yn b{font-size:18px!important}
+  .dir-item .dx-years em,.dir-item .dx-years i,.dir-item .dx-gears em,.dir-item .gsum{font-size:10px!important;color:var(--muted)!important}
+  .dir-item .dx-gears .gico{width:26px!important;height:26px!important}
+  .dir-item .dx-gears .gico b{font-size:11px!important}
+  .dir-item .plate{width:88px;height:auto;justify-content:flex-start}
+  .dir-item .plate img{width:88px;height:auto;max-width:100%;display:block;border:1px solid var(--line)}
+  .dir-item .pcap{font-size:10px!important;color:var(--muted)!important;line-height:1.5;align-items:center}
+  .dir-item .dx-join img{width:52px;height:52px;object-fit:contain}
+  .dir-item .dx-join em{font-size:10px!important;color:var(--muted)!important}
+  /* 恢复电脑版同款牌匾 / 二维码 / 企业微信卡，修复此前手机端隐藏造成的空白框 */
+  .dir-item:nth-child(3) .plate{display:block!important;grid-column:2 / -1;grid-row:2;position:static!important;transform:none!important;width:96px;height:auto;pointer-events:auto!important}
+  .dir-item:nth-child(3) .plate img{display:block!important;width:96px;height:58px;object-fit:cover;border:1px solid rgba(194,154,94,.55);box-shadow:none}
+  .dir-item:nth-child(3) .pcap{display:block!important;grid-column:2 / -1;grid-row:3;position:static!important;transform:none!important;font-size:10px!important;color:var(--muted)!important;line-height:1.5;text-align:left;border:0!important;padding:2px 0 0!important}
+  .dir-item:nth-child(4) .dx-join img{display:block!important;flex:none!important;width:52px!important;height:52px!important;padding:2px!important}
+  .dir-item:nth-child(4) .dx-join{gap:10px!important;align-items:center!important;width:auto!important;flex-direction:row!important}
+  .dir-item:nth-child(5) .dx-tel,.dir-item:nth-child(5) .dx-wqr,.dir-item:nth-child(5) .dx-wcap{display:block!important;position:static!important;transform:none!important;grid-column:2 / -1;grid-row:2;opacity:1!important;pointer-events:auto!important}
+  .dir-item:nth-child(5) .dx-tel{grid-row:2;font-size:13px!important;font-weight:600;color:var(--ink)!important;letter-spacing:.04em;padding:4px 0 0!important;border:0!important}
+  .dir-item:nth-child(5) .dx-wqr{grid-row:3;width:80px;height:auto;max-width:100%;border:1px solid var(--line)}
+  .dir-item:nth-child(5) .dx-wcap{display:none!important}
+  .phead{padding:34px 0 26px!important;text-align:left!important}
+  .phead .idx,.phead .en{font-size:10px!important;letter-spacing:.16em!important;color:var(--blue)!important}
+  .phead h1{font-size:28px!important;letter-spacing:.08em!important;line-height:1.3!important;color:var(--ink)!important;margin:8px 0 0!important}
+  .phead .pr{width:68px!important;height:2px!important;margin:14px 0 12px!important;background:linear-gradient(90deg,var(--gold-brand),var(--blue))!important}
+  .phead p{font-size:13px!important;line-height:1.8!important;color:var(--txt)!important;max-width:none!important}
+  .sec-title{font-size:24px!important}
+  .sec-h h2{font-size:22px!important}
+  .blk{padding:44px 0!important}
+  .job-page .job-intro .phead>p{font-size:clamp(22px,6vw,28px)!important;letter-spacing:.14em!important;line-height:1.5!important}
+  .contact-duo,.duo{grid-template-columns:minmax(0,1fr)!important;gap:26px!important}
+  .crow{grid-template-columns:62px minmax(0,1fr)!important;gap:12px!important;padding:14px 0!important}
+  .crow dt{font-size:11px!important;letter-spacing:.16em!important;color:var(--blue)!important}
+  .crow dd{font-size:13px!important;line-height:1.7}
+  .crow dd b{font-size:16px!important;white-space:nowrap!important;font-variant-numeric:tabular-nums}
+  .crow dd small{font-size:11px!important}
+  .cform,.rform{padding:20px 16px!important}
+  .cform h3,.rform h3{font-size:19px!important}
+  .cform input,.cform textarea,.cform select,.rform input,.rform textarea,.rform select{font-size:14px!important;max-width:100%}
+  .frow,.rrow{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+  .ptabs{display:flex;flex-wrap:wrap;gap:6px 14px!important}
+  .ptabs button{font-size:13px!important;margin:0!important;padding:6px 0!important}
+  .plist,.pgrid,.honors,.jobs,.reqs,.split{grid-template-columns:minmax(0,1fr)!important}
+  .pitem img,.honors img,.news-list img,.about-photo img{max-width:100%!important;height:auto!important;object-fit:contain}
+  .pname{font-size:15px!important}
+  .pstats b{font-size:26px!important}
+  .news-list a{font-size:13px!important}
+  .job-page .eight-g{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .job-page .pay-eq{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .site-foot,.foot{font-size:12px!important;line-height:1.8!important}
+}
