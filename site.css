@@ -2095,8 +2095,8 @@ html.jg-motion .dir-item,html.jg-motion .trust-list li,html.jg-motion .dir-top>*
   body.home-page .dir{
     display:block!important;min-height:0!important;padding:0 0 24px!important;
     background:
-      linear-gradient(180deg,rgba(248,250,252,.52) 0%,rgba(248,250,252,.24) 32%,rgba(248,250,252,.04) 70%,rgba(248,250,252,0) 100%),
-      url("img/bg_plaza_dusk.webp") center bottom/100% 760px no-repeat!important;
+      linear-gradient(180deg,rgba(248,250,252,.68) 0%,rgba(248,250,252,.44) 38%,rgba(248,250,252,.18) 72%,rgba(248,250,252,.06) 100%),
+      url("img/bg_plaza_dusk.webp") center bottom/100% 100% no-repeat!important;
   }
   body.home-page .dir::after{
     display:block!important;content:"";position:absolute!important;z-index:0!important;
