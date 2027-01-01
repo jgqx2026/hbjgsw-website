@@ -1770,7 +1770,7 @@ header.shop::before{
 }
 
 /* ---------- 深度动效：视差 / 错峰浮起 / 触控涟漪（尊重减少动态效果）---------- */
-html.jg-motion .dir-item,html.jg-motion .trust-list li,html.jg-motion .dir-top>*{opacity:0;transform:translateY(22px)}
+html.jg-motion .dir-item,html.jg-motion .trust-list li,html.jg-motion .dir-top>*{opacity:1;transform:none}
 html.jg-motion .jg-in{opacity:1!important;transform:none!important}
 html.jg-motion .dir-item{transition:opacity .72s var(--ease),transform .72s var(--ease),box-shadow .4s var(--ease),border-color .3s}
 html.jg-motion .trust-list li{transition:opacity .7s var(--ease),transform .7s var(--ease)}
@@ -2335,3 +2335,11 @@ header.shop{background:#081e33!important}
   .shop-pc{display:none!important}
   .shop-m{display:block!important}
 }
+
+/* 2027-01-01 手机眉标单行 + 首屏永不空白 */
+@media (max-width:860px){
+  body.home-page .dir-place{white-space:nowrap!important;justify-content:center!important;font-size:14px!important;letter-spacing:.12em!important;gap:7px!important}
+  body.home-page .dir-place span{padding-left:.12em!important}
+  body.home-page .dir-place i{width:32px!important}
+}
+html.jg-motion .dir-item,html.jg-motion .trust-list li,html.jg-motion .dir-top>*{opacity:1!important;transform:none!important}
