@@ -2151,10 +2151,18 @@ html.jg-motion .dir-item,html.jg-motion .trust-list li,html.jg-motion .dir-top>*
   .dir-item:nth-child(1) .dx-years em{display:none!important}
   /* 02：只留 4 枚齿轮数字 + 13 项授权 */
   .dir-item:nth-child(2) .dx-gears{
-    display:flex!important;flex-direction:row!important;align-items:center!important;gap:3px!important;
+    display:flex!important;flex-direction:row!important;align-items:center!important;gap:2px!important;
+    flex-wrap:nowrap!important;white-space:nowrap!important;
     position:static!important;left:auto!important;right:auto!important;top:auto!important;
-    transform:none!important;z-index:auto!important;width:auto!important;max-width:145px!important;
+    transform:none!important;z-index:auto!important;width:auto!important;max-width:none!important;
   }
+  .dir-item:nth-child(2) .dx-gears .gscale{display:none!important}
+  .dir-item:nth-child(2) .dx-gears .gsum{
+    display:inline-flex!important;align-items:baseline!important;gap:2px!important;
+    white-space:nowrap!important;border-left:0!important;padding-left:0!important;margin-left:4px!important;
+  }
+  .dir-item:nth-child(2) .dx-gears .gsum b{font-size:12px!important;line-height:1!important}
+  .dir-item:nth-child(2) .dx-gears .gsum{font-size:9px!important;line-height:1!important}
   .dir-item:nth-child(2) .dx-gears .gr{position:static!important;display:inline-flex!important;align-items:center!important;gap:0!important}
   .dir-item:nth-child(2) .dx-gears .gico{position:relative!important;display:inline-block!important;width:16px!important;height:16px!important;flex:none!important}
   .dir-item:nth-child(2) .dx-gears .gr{display:flex!important;align-items:center!important;gap:0!important}
