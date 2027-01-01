@@ -2387,3 +2387,16 @@ html.jg-motion .dir-item,html.jg-motion .trust-list li,html.jg-motion .dir-top>*
 /* 2027-01-01 店招独立整图：不依赖 .shop-pc/.shop-m 旧类名，旧 CSS 缓存也不会隐藏 */
 header.shop .shop-full{display:block!important;width:100%!important;height:auto!important;max-width:100%!important;object-fit:contain!important;margin:0!important;transform:none!important}
 header.shop picture{display:block!important;width:100%!important}
+
+/* ============================================================
+   2027-01-01 首页入口常驻：店招可点回首页 + 导航「首页」常显
+   根治内页找不到首页、误以为首页消失
+   ============================================================ */
+.shop-home{display:block;text-decoration:none}
+.shop-home picture{display:block}
+.shop-home .shop-full,.shop-home img{display:block;width:100%;height:auto}
+.menu a.home-nav{display:inline-flex!important;align-items:center}
+@media (max-width:560px){
+  .menu{justify-content:space-between!important}
+  .menu a{padding:6px 3px!important;font-size:12.5px!important}
+}
