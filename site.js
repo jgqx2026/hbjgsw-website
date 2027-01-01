@@ -108,7 +108,7 @@
         /* 同源 /api/lead 优先（万小智后台落地后直连原表单与短信）；
            静态站 404 时自动回退到已接通的留言后端，保证线上随时可收件 */
         fetch('/api/lead', leadOpt).then(function (r) {
-          if (r.status === 404) return fetch(TUNNEL_LEAD_URL, leadOpt);
+          if (r.status === 404 || r.status === 405 || r.status === 501) return fetch(TUNNEL_LEAD_URL, leadOpt);
           return r;
         }).then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
           .then(function (r) {
@@ -158,7 +158,7 @@
               body: JSON.stringify({ name: x.file.name, size: x.file.size, data: b64 })
             };
             fetch('/api/upload', uploadOpt).then(function (r) {
-              if (r.status === 404) return fetch(TUNNEL_LEAD_URL.replace(/\/api\/lead$/, '/api/upload'), uploadOpt);
+              if (r.status === 404 || r.status === 405 || r.status === 501) return fetch(TUNNEL_LEAD_URL.replace(/\/api\/lead$/, '/api/upload'), uploadOpt);
               return r;
             }).then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
               .then(function (r) {
