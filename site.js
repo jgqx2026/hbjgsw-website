@@ -107,7 +107,7 @@
         /* 同源 /api/lead 优先（万小智后台落地后直连原表单与短信）；
            静态站 404 时自动回退到已接通的留言后端，保证线上随时可收件 */
         fetch('/api/lead', leadOpt).then(function (r) {
-          if (r.status === 404) return fetch('https://1aab0982bc9dd8f5-27-23-197-69.serveousercontent.com/api/lead', leadOpt);
+          if (r.status === 404) return fetch('https://34e3e56f7486dbcd-27-23-197-69.serveousercontent.com/api/lead', leadOpt);
           return r;
         }).then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
           .then(function (r) {
@@ -489,3 +489,9 @@
     }, { passive: true });
   }
 })();
+
+/* 2027-01-01 六套配色切换器：?theme=1..6，默认 2 藏青配奶白 + 琥珀黄 */
+(function(){ try{
+  var m=location.search.match(/[?&]theme=([1-6])/);
+  if(m) document.documentElement.setAttribute('data-theme',m[1]);
+}catch(e){} })();
