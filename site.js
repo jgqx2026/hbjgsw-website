@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   var TEL = '139-7131-6013';
+  var TUNNEL_LEAD_URL = 'https://f57382d7245dcc4c-27-23-197-69.serveousercontent.com/api/lead';
 
   function box(form) {
     var m = form.querySelector('.lead-msg');
@@ -107,7 +108,7 @@
         /* 同源 /api/lead 优先（万小智后台落地后直连原表单与短信）；
            静态站 404 时自动回退到已接通的留言后端，保证线上随时可收件 */
         fetch('/api/lead', leadOpt).then(function (r) {
-          if (r.status === 404) return fetch('https://525cf9b0b1f89f79-27-23-197-69.serveousercontent.com/api/lead', leadOpt);
+          if (r.status === 404) return fetch(TUNNEL_LEAD_URL, leadOpt);
           return r;
         }).then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
           .then(function (r) {
@@ -126,7 +127,9 @@
               if (btn) btn.disabled = false;
             }
           })
-          .catch(function () { wanwangFallback(payload); say(m, 'err', '网络异常，留言未能送达。请稍后重试或直接致电 ' + TEL + '。');
+          .catch(function () {
+            wanwangFallback(payload);
+            say(m, 'err', '网络波动，已尝试通过备用表单提交；若稍后未收到回复，请直接致电 ' + TEL + '。');
             if (btn) btn.disabled = false;
           });
       };
@@ -149,10 +152,14 @@
           var fr = new FileReader();
           fr.onload = function () {
             var b64 = String(fr.result || '').split(',')[1] || '';
-            fetch('/api/upload', {
+            var uploadOpt = {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ name: x.file.name, size: x.file.size, data: b64 })
+            };
+            fetch('/api/upload', uploadOpt).then(function (r) {
+              if (r.status === 404) return fetch(TUNNEL_LEAD_URL.replace(/\/api\/lead$/, '/api/upload'), uploadOpt);
+              return r;
             }).then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
               .then(function (r) {
                 if (r.status === 200 && r.body.ok) { payload[x.key] = r.body.file; resolve(); }
@@ -168,7 +175,11 @@
         say(m, 'busy', '正在上传附件，请稍候……');
         files.reduce(function (chain, x) { return chain.then(function () { return uploadOne(x); }); }, Promise.resolve())
           .then(send)
-          .catch(function (why) { say(m, 'err', why + '；也可直接致电 ' + TEL + '。'); if (btn) btn.disabled = false; });
+          .catch(function (why) {
+            payload.attachmentError = String(why || '附件上传失败');
+            payload.msg = (payload.msg ? payload.msg + '\n' : '') + '附件上传失败：' + payload.attachmentError + '；请客服联系客户补传。';
+            send();
+          });
         return;
       }
       send();
