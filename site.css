@@ -2383,3 +2383,7 @@ html.jg-motion .dir-item,html.jg-motion .trust-list li,html.jg-motion .dir-top>*
   .trust{padding:30px 0 34px}
   .trust-list{gap:10px!important}
 }
+
+/* 2027-01-01 店招独立整图：不依赖 .shop-pc/.shop-m 旧类名，旧 CSS 缓存也不会隐藏 */
+header.shop .shop-full{display:block!important;width:100%!important;height:auto!important;max-width:100%!important;object-fit:contain!important;margin:0!important;transform:none!important}
+header.shop picture{display:block!important;width:100%!important}
