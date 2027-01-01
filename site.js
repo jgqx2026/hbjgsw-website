@@ -23,6 +23,28 @@
     return el && typeof el.value === 'string' ? el.value.trim() : '';
   }
 
+  /* 万小智表单直投兜底：后端隧道断开/轮换空窗时，仍能把留言送进万小智后台触发 2000 条免费短信 */
+  function wanwangFallback(payload){
+    try{
+      var f=document.createElement('form');
+      f.method='POST';
+      f.action='https://c752772310jkc.scd.wanwang.xin/FormRunTime/PostFormData?formId=68999de6c89cf11c284e14b0&languageId=2&languageCultrue=zh-CN';
+      f.target='jg_ww_'+Date.now();
+      f.style.display='none';
+      var ifr=document.createElement('iframe'); ifr.name=f.target; ifr.style.display='none';
+      document.body.appendChild(ifr); document.body.appendChild(f);
+      var summary=['来源：新版官网 '+(payload.kind==='job'?'简历投递':'在线留言')+'（'+(payload.page||'www.hbjgsw.com')+'）',
+        '姓名：'+(payload.name||'')+'　手机：'+(payload.phone||''),
+        payload.company?'公司：'+payload.company:'', payload.post?'岗位：'+payload.post:'',
+        payload.product?'产品：'+payload.product:'', payload.msg?'内容：'+payload.msg:''].filter(Boolean).join('\n');
+      var data={'ftxt_ftem_6_-1489180445':payload.name||'','ftxt_ftem_4_336333993':'823533826@qq.com',
+        'ftxt_ftem_7_-141529300':payload.phone||'','ftxt_ftem_5_-1720819024':payload.place||'湖北红安',
+        'ftxt_ftem_8_-1743168223':String(summary).slice(0,900)};
+      for(var k in data){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=data[k];f.appendChild(i);}
+      f.submit();
+      setTimeout(function(){ try{f.remove();ifr.remove();}catch(e){} },8000);
+    }catch(e){}
+  }
   document.querySelectorAll('form.js-lead').forEach(function (form) {
     // 隐私告知 + 蜜罐（防自动灌水）
     if (!form.querySelector('.privacy-note')) {
@@ -90,6 +112,7 @@
         }).then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
           .then(function (r) {
             if (r.status === 200 && r.body.ok) {
+              if (r.body.wanwang !== 'ok') wanwangFallback(payload);
               if (payload.kind === 'job') {
                 window.jgJobSaved(r.body, payload, files);
                 say(m, 'ok', '已保存，回执编号 ' + r.body.id + '；我们会在工作时间与您联系。急事请拨 ' + TEL + '。');
@@ -103,8 +126,7 @@
               if (btn) btn.disabled = false;
             }
           })
-          .catch(function () {
-            say(m, 'err', '网络异常，留言未能送达。请稍后重试或直接致电 ' + TEL + '。');
+          .catch(function () { wanwangFallback(payload); say(m, 'err', '网络异常，留言未能送达。请稍后重试或直接致电 ' + TEL + '。');
             if (btn) btn.disabled = false;
           });
       };
