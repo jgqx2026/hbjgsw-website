@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>产品中心与客户留言 | 湖北精耕生物工程有限公司</title>
-<link rel="stylesheet" href="site.css?v=202701011320">
+<link rel="preload" as="image" href="img/header_shop_pc.webp" media="(min-width:861px)">
+<link rel="stylesheet" href="site.css?v=202701011330">
 <link rel="stylesheet" href="fonts/jg-yan-claim.css">
 <link rel="stylesheet" href="products.css">
 <link rel="stylesheet" href="protect.css">
@@ -21,10 +22,10 @@
 <body class="prod-page">
 
 <header class="shop">
-  <picture class="shop-m">
-    <img src="img/header_shop_m.webp" alt="精耕生物 · 红安高新源头工厂 · 15年专注品质">
+  <picture>
+    <source media="(max-width:860px)" srcset="img/header_shop_m.webp">
+    <img class="shop-full" src="img/header_shop_pc.webp" alt="湖北精耕生物工程有限公司 · 精耕秉匠心 细琢以造物">
   </picture>
-  <div class="shop-pc"><img src="img/header_shop_pc.webp" alt="湖北精耕生物工程有限公司 · 精耕秉匠心 细琢以造物"></div>
 </header>
 
 <nav class="nav">
@@ -844,7 +845,7 @@
         </form>
       </details></div></div></details>
 
-<footer>© 2026 湖北精耕生物工程有限公司　版权所有　·　www.hbjgsw.com　·　<a class="fstaff" href="staff.html" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor">员工入口</a></footer>
+<footer>© 2026 湖北精耕生物工程有限公司　版权所有　·　www.hbjgsw.com</footer>
 <script>
 document.querySelectorAll('.ipick').forEach(function(d){
   d.addEventListener('change',function(){
