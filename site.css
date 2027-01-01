@@ -2343,3 +2343,43 @@ header.shop{background:#081e33!important}
   body.home-page .dir-place i{width:32px!important}
 }
 html.jg-motion .dir-item,html.jg-motion .trust-list li,html.jg-motion .dir-top>*{opacity:1!important;transform:none!important}
+
+/* ============================================================
+   2027-01-01 手机版首页背景与排版定稿（广场底图清晰透出 + 与电脑版同构）
+   ============================================================ */
+@media (max-width:860px){
+  body.home-page .dir{
+    display:block!important;min-height:0!important;padding:0 0 26px!important;
+    background:
+      linear-gradient(180deg,rgba(248,251,254,.62) 0%,rgba(248,251,254,.26) 34%,rgba(248,251,254,.08) 70%,rgba(248,251,254,.04) 100%),
+      url("img/bg_plaza_dusk.webp") center bottom/100% 760px no-repeat,
+      linear-gradient(180deg,#f8fafc 0%,#e9f0f7 100%)!important;
+  }
+  body.home-page .dir::after{
+    display:block!important;content:"";position:absolute!important;
+    right:-70px!important;bottom:8px!important;width:280px!important;height:178px!important;
+    background:url("img/wm_gold.png") no-repeat center/280px 178px!important;
+    opacity:.28!important;pointer-events:none!important;
+  }
+  body.home-page .dir-top{
+    display:block!important;position:relative!important;z-index:1!important;
+    margin:0!important;padding:28px 18px 20px!important;
+    background:linear-gradient(180deg,rgba(248,251,254,.55) 0%,rgba(248,251,254,0) 100%)!important;
+    box-shadow:none!important;border:0!important;text-align:left!important;
+  }
+  body.home-page .dir-place{
+    justify-content:flex-start!important;white-space:nowrap!important;gap:7px!important;
+    font-size:13px!important;letter-spacing:.14em!important;margin:0 0 10px!important;
+  }
+  body.home-page .dir-place i{width:28px!important;height:2px!important}
+  body.home-page .dir-slogan{
+    justify-content:flex-start!important;font-size:clamp(23px,6.4vw,29px)!important;
+    letter-spacing:.08em!important;line-height:1.38!important;color:var(--ink)!important;margin:0 0 14px!important;
+  }
+  body.home-page .dir-rule{width:76px!important;height:2px!important;margin:0 0 8px!important;background:var(--gold-line)!important}
+  .dir-item a{grid-template-columns:32px minmax(0,1fr) 34px!important;gap:10px!important;padding:13px 0!important}
+  .dir-item .dt{font-size:20px!important;letter-spacing:.06em!important;color:var(--ink)!important}
+  .dir-item .da{width:32px!important;height:32px!important;background:rgba(255,255,255,.82)!important;border:1px solid var(--line-2)!important;color:var(--blue)!important;box-shadow:none!important}
+  .trust{padding:30px 0 34px}
+  .trust-list{gap:10px!important}
+}
