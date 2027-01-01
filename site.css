@@ -2327,9 +2327,9 @@ body.home-page .dir-place i:last-child{transform:scaleX(-1)}
 header.shop{background:#081e33!important}
 .shop-pc{
   aspect-ratio:1920/300!important;
-  background:url("img/header_shop_pc.png") center center/100% 100% no-repeat!important;
+  background:none!important;
 }
-.shop-pc>*{display:none!important}
+.shop-pc>img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
 .shop-m img{display:block;width:100%;height:auto}
 @media (max-width:860px){
   .shop-pc{display:none!important}
