@@ -2318,3 +2318,20 @@ body.home-page .dir-place i:last-child{transform:scaleX(-1)}
 .dir-item .plate img,.dir-item .dx-join img,.dir-item .dx-wqr{
   min-width:40px!important;min-height:40px!important;object-fit:contain!important;
 }
+
+/* ============================================================
+   2027-01-01 店招整图化（根治徽章裁切/背景断层/文字错位）
+   桌面用完整成品图 header_shop_pc.png，手机用 header_shop_m.png，
+   不再依赖多层绝对定位拼接，任何宽度、任何后台都不变形
+   ============================================================ */
+header.shop{background:#081e33!important}
+.shop-pc{
+  aspect-ratio:1920/300!important;
+  background:url("img/header_shop_pc.png") center center/100% 100% no-repeat!important;
+}
+.shop-pc>*{display:none!important}
+.shop-m img{display:block;width:100%;height:auto}
+@media (max-width:860px){
+  .shop-pc{display:none!important}
+  .shop-m{display:block!important}
+}
