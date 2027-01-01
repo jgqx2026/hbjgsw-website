@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var TEL = '139-7131-6013';
-  var TUNNEL_LEAD_URL = 'https://bdec465191ad1735-27-23-197-69.serveousercontent.com/api/lead';
+  var TUNNEL_LEAD_URL = 'https://ade36e73bb80c9e3-27-23-197-69.serveousercontent.com/api/lead';
 
   function box(form) {
     var m = form.querySelector('.lead-msg');
