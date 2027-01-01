@@ -107,7 +107,7 @@
         /* 同源 /api/lead 优先（万小智后台落地后直连原表单与短信）；
            静态站 404 时自动回退到已接通的留言后端，保证线上随时可收件 */
         fetch('/api/lead', leadOpt).then(function (r) {
-          if (r.status === 404) return fetch('https://d800c69a3e43262b-27-23-197-69.serveousercontent.com/api/lead', leadOpt);
+          if (r.status === 404) return fetch('https://e769ed26103c90f0-27-23-197-69.serveousercontent.com/api/lead', leadOpt);
           return r;
         }).then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
           .then(function (r) {
@@ -495,3 +495,19 @@
   var m=location.search.match(/[?&]theme=([1-6])/);
   if(m) document.documentElement.setAttribute('data-theme',m[1]);
 }catch(e){} })();
+
+/* 视频加速兜底：主源卡住/失败超过 5 秒自动切本站源，保证始终可播 */
+(function(){
+  var v=document.getElementById('jgHonorVideo'); if(!v) return;
+  var switched=false, stall=null;
+  function fallback(){
+    if(switched) return; switched=true;
+    clearTimeout(stall);
+    var src=v.querySelector('source[data-fallback]');
+    var url=src&&src.getAttribute('data-fallback');
+    if(url){ v.src=url; v.load(); }
+  }
+  v.addEventListener('error',function(){ var s=v.currentSrc||''; if(s.indexOf('gh-proxy.com')>=0) fallback(); });
+  v.addEventListener('stalled',function(){ if((v.currentSrc||'').indexOf('gh-proxy.com')>=0 && !switched){ clearTimeout(stall); stall=setTimeout(fallback,5000); } });
+  v.addEventListener('playing',function(){ clearTimeout(stall); });
+})();
