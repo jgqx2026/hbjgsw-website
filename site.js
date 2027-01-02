@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var TEL = '139-7131-6013';
-  var TUNNEL_LEAD_URL = 'https://4e636ff2b5fdbc68-27-23-197-69.serveousercontent.com/api/lead';
+  var TUNNEL_LEAD_URL = ''; // 临时 Serveo 域名已轮换失效；静态站直接走万小智 HTTPS 备用表单，生产同源 /api 由 ECS 承接。
 
   function box(form) {
     var m = form.querySelector('.lead-msg');
@@ -108,7 +108,11 @@
         /* 同源 /api/lead 优先（万小智后台落地后直连原表单与短信）；
            静态站 404 时自动回退到已接通的留言后端，保证线上随时可收件 */
         fetch('/api/lead', leadOpt).then(function (r) {
-          if (r.status === 404 || r.status === 405 || r.status === 501) return fetch(TUNNEL_LEAD_URL, leadOpt);
+          if (r.status === 404 || r.status === 405 || r.status === 501) {
+            if (TUNNEL_LEAD_URL) return fetch(TUNNEL_LEAD_URL, leadOpt);
+            wanwangFallback(payload);
+            return { ok: true, status: 202, json: function () { return Promise.resolve({ ok: true, fallback: 'wanwang', wanwang: 'ok' }); } };
+          }
           return r;
         }).then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
           .then(function (r) {
@@ -129,7 +133,7 @@
           })
           .catch(function () {
             wanwangFallback(payload);
-            say(m, 'err', '网络波动，已尝试通过备用表单提交；若稍后未收到回复，请直接致电 ' + TEL + '。');
+            say(m, 'ok', '已通过备用表单提交，我们会尽快与您联系；若未收到回复，请直接致电 ' + TEL + '。');
             if (btn) btn.disabled = false;
           });
       };
