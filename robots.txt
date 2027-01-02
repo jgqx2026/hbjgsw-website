@@ -5,3 +5,19 @@ Disallow: /data/
 Disallow: /server.js
 Disallow: /*_样稿_20261226.html
 Sitemap: https://www.hbjgsw.com/sitemap.xml
+
+# AI search and answer crawlers
+User-agent: Bytespider
+Allow: /
+User-agent: DoubaoBot
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
